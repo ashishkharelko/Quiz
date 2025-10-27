@@ -1,0 +1,22 @@
+{% extends "quizapp/qbase.html" %}
+{% block content %}
+<div class="kbc-container">
+    <h2 class="text-center mb-4">📋 Your Results</h2>
+    {% for result in results %}
+        <div class="mb-3">
+            <div class="fw-bold">{{ forloop.counter }}. {{ result.question }}</div>
+            <div>Your Answer:
+                <span class="badge {% if result.selected == result.correct %}bg-success{% else %}bg-danger{% endif %}">
+                    {{ result.selected }}
+                </span>
+                {% if result.selected != result.correct %}
+                    | Correct Answer: <span class="text-success fw-bold">{{ result.correct }}</span>
+                {% endif %}
+            </div>
+        </div>
+    {% endfor %}
+    <div class="text-center mt-4">
+        <a href="{% url 'quiz_view' %}" class="btn btn-kbc">🔁 Try Again</a>
+    </div>
+</div>
+{% endblock %}

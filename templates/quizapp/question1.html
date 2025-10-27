@@ -1,0 +1,111 @@
+{% extends "quizapp/qbase.html" %}
+{% block content %}
+{% if user.empcode == 20361 %}
+<a class="btn btn-success my-2" href="{% url 'quiz:question_list' %}">List</a>
+{% endif %}
+<a class="btn btn-primary my-2" href="{%url 'employee_list' %}">Home Page</a>
+<div class="kbc-container text-center">
+    <h2 class="mb-4">🎯 Quiz 🎯</h2>
+    <div id="question-section"></div>
+
+    <form method="post" id="result-form" action="{% url 'quiz:quiz_result' %}">
+        {% csrf_token %}
+        <input type="hidden" name="user_answers" id="user-answers">
+        <button type="submit" id="submit-btn" class="btn btn-kbc d-none mt-4">✅ Submit Quiz</button>
+    </form>
+</div>
+
+<script>
+    const questions = {{ questions|safe }};
+    let currentIndex = 0;
+    let userAnswers = [];
+
+    function showQuestion(index) {
+        const question = questions[index];
+        const section = document.getElementById("question-section");
+
+        let html = `
+            <div class="question-box">${index + 1}. ${question.question_text}</div>
+            <div class="option" onclick="selectOption('${question.correct_option}', 'A', this)">${question.option_a}</div>
+            <div class="option" onclick="selectOption('${question.correct_option}', 'B', this)">${question.option_b}</div>
+            <div class="option" onclick="selectOption('${question.correct_option}', 'C', this)">${question.option_c}</div>
+            <div class="option" onclick="selectOption('${question.correct_option}', 'D', this)">${question.option_d}</div>
+        `;
+        section.innerHTML = html;
+    }
+
+    function selectOption(correct, selected, element) {
+        let options = document.querySelectorAll(".option");
+        options.forEach(opt => opt.style.pointerEvents = 'none'); // Disable further clicks
+
+        // Highlight the selected option
+        if (selected === correct) {
+            element.classList.add("correct");
+        } else {
+            element.classList.add("incorrect");
+            // Find and highlight the correct option in green
+            document.querySelectorAll('.option').forEach(opt => {
+                if (opt.textContent === questions[currentIndex]['option_' + correct.toLowerCase()]) {
+                    opt.classList.add('correct');
+                }
+            });
+        }
+
+        userAnswers.push({
+            question: questions[currentIndex].question_text,
+            selected: selected,
+            correct: correct
+        });
+
+        setTimeout(() => {
+            currentIndex++;
+            if (currentIndex < questions.length) {
+                showQuestion(currentIndex);
+            } else {
+                document.getElementById("user-answers").value = JSON.stringify(userAnswers);
+                document.getElementById("submit-btn").classList.remove("d-none");
+                document.getElementById("question-section").innerHTML = "<h4>You've answered all questions!</h4>";
+            }
+        }, 1200);
+    }
+
+    // Initialize first question
+    showQuestion(currentIndex);
+</script>
+
+<style>
+   
+
+    .option:hover {
+        background-color: #dcdcdc;
+    }
+
+    .correct {
+        background-color: green;
+        color: white;
+    }
+
+    .incorrect {
+        background-color: red;
+        color: white;
+    }
+
+    .question-box {
+        font-size: 1.2rem;
+        margin-bottom: 20px;
+    }
+
+    #submit-btn {
+        background-color: #007bff;
+        color: white;
+        font-size: 1rem;
+        padding: 10px 20px;
+        border: none;
+        cursor: pointer;
+    }
+
+    #submit-btn:hover {
+        background-color: #0056b3;
+    }
+</style>
+{% endblock %}

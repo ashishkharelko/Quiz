@@ -1,0 +1,79 @@
+<!-- templates/base.html -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>KBC Quiz</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body {
+            background: radial-gradient(circle at center, #000080, #000000);
+            color: #fff;
+            font-family: 'Trebuchet MS', sans-serif;
+        }
+
+        .kbc-container {
+            max-width: 800px;
+            margin: auto;
+            margin-top: 40px;
+            background-color: rgba(0, 0, 50, 0.8);
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 0 20px #00f7ff;
+        }
+
+        .question-box {
+            font-size: 24px;
+            margin-bottom: 30px;
+            animation: fadeIn 1s ease-in-out;
+        }
+
+        .option {
+            background-color: #1c1c84;
+            color: white;
+            padding: 15px;
+            border: 2px solid #00ffff;
+            margin-bottom: 15px;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .option:hover {
+            background-color: #00f7ff;
+            color: #000;
+            font-weight: bold;
+        }
+
+        .option.correct {
+            background-color: #28a745 !important;
+        }
+
+        .option.incorrect {
+            background-color: #dc3545 !important;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: scale(0.9); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        .btn-kbc {
+            background-color: #0077cc;
+            border: none;
+            padding: 10px 20px;
+            font-size: 18px;
+            color: white;
+            border-radius: 10px;
+        }
+
+        .btn-kbc:hover {
+            background-color: #005fa3;
+        }
+    </style>
+    {% block extra_head %}{% endblock %}
+</head>
+<body>
+    {% block content %}{% endblock %}
+</body>
+</html>

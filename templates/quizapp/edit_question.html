@@ -1,0 +1,45 @@
+{% extends 'quizapp/qbase.html' %}
+{% block content %}
+<div class="container mt-5">
+    <div class="card shadow-lg p-4">
+        <h2 class="mb-4 text-center">✏️ Edit Question #{{ question.id }}</h2>
+        <form method="post">
+            {% csrf_token %}
+            <div class="mb-3">
+                <label class="form-label">Question Text</label>
+                {{ form.question_text }}
+            </div>
+            <div class="row">
+                <div class="col-md-6 mb-3">
+                    <label class="form-label">Option A</label>
+                    {{ form.option_a }}
+                </div>
+                <div class="col-md-6 mb-3">
+                    <label class="form-label">Option B</label>
+                    {{ form.option_b }}
+                </div>
+                <div class="col-md-6 mb-3">
+                    <label class="form-label">Option C</label>
+                    {{ form.option_c }}
+                </div>
+                <div class="col-md-6 mb-3">
+                    <label class="form-label">Option D</label>
+                    {{ form.option_d }}
+                </div>
+            </div>
+            <div class="mb-3">
+                <label class="form-label">Correct Option</label>
+                {{ form.correct_option }}
+            </div>
+            <div class="mb-3">
+                <label class="form-label">Difficulty</label>
+                {{ form.difficulty }}
+            </div>
+            <div class="d-flex justify-content-between">
+                <a href="{% url 'quiz:question_list' %}" class="btn btn-secondary">⬅️ Cancel</a>
+                <button type="submit" class="btn btn-success">💾 Save Changes</button>
+            </div>
+        </form>
+    </div>
+</div>
+{% endblock %}
